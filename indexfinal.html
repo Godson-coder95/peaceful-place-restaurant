@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Peaceful Place — A traditional-modernised architectural dining sanctuary blending carved heritage timber and sandstone arches with acoustic glass, live seat prebooking, and  privacy protection." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Peaceful Place — Traditional-Modernised Dining &amp; Private Vault" />
+  <meta property="og:description" content="Explore our heritage courtyard, glass pavilion, and private sanctum suites with real-time seat availability and privacy-first booking." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/hero-infrastructure.jpg" />
+  <title>Peaceful Place — Traditional-Modernised Dining &amp; Private Vault</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Bar with Brand & Top-Right Three-Line Menu Button -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand-lockup" aria-label="Peaceful Place Home">
+      <span class="brand-emblem" aria-hidden="true">❖</span>
+      <span>
+        <strong class="brand-name">Peaceful Place</strong>
+        <small class="brand-tag">Heritage Timber &amp; Acoustic Glass Dining</small>
+      </span>
+    </a>
+
+    <div class="header-right">
+      <div class="privacy-pill" title="Client profiles, visit logs, and messages are encrypted ">
+        <span class="shield-dot" aria-hidden="true"></span>
+        <span> </span>
+      </div>
+
+      <a href="#infrastructure" class="header-link">Infrastructure</a>
+      <a href="#concierge" class="header-link">Communicate</a>
+
+      <button
+        type="button"
+        id="openPrebookQuick"
+        class="header-cta"
+        data-open-panel="prebooking"
+      >
+        Seat Map
+      </button>
+
+      <!-- Required Three-Line Hamburger Button in Top-Right Corner -->
+      <button
+        type="button"
+        id="menuToggleBtn"
+        class="three-line-btn"
+        aria-label="Open menu options"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+      >
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-Over Right Menu Drawer (Triggered by Three-Line Button) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Client Menu" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Client Sanctuary Menu</p>
+        <h2 id="drawerGreeting">Welcome, Guest</h2>
+        <p id="drawerSubStatus" class="drawer-sub">Sign in or explore live seat availability</p>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="icon-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Primary Client Options">
+      <button type="button" class="drawer-item" data-open-panel="prebooking">
+        <span class="drawer-icon" aria-hidden="true">🪑</span>
+        <span class="drawer-text">
+          <strong>Prebooking</strong>
+          <small>View live seat availability &amp; reserve a table</small>
+        </span>
+        <span class="drawer-badge" id="drawerAvailBadge">Live</span>
+      </button>
+
+      <button type="button" class="drawer-item" data-open-panel="account">
+        <span class="drawer-icon" aria-hidden="true">🔐</span>
+        <span class="drawer-text">
+          <strong>Account</strong>
+          <small>Sign in, register &amp; cloud security vault</small>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-open-panel="profile">
+        <span class="drawer-icon" aria-hidden="true">🪪</span>
+        <span class="drawer-text">
+          <strong>Basic Customer Profile</strong>
+          <small>Masked contacts, discretion &amp; dining preferences</small>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-open-panel="history">
+        <span class="drawer-icon" aria-hidden="true">🕰️</span>
+        <span class="drawer-text">
+          <strong>History</strong>
+          <small>Visit dates, timings &amp; total visit count</small>
+        </span>
+        <span class="drawer-badge hidden" id="drawerVisitsBadge">0 visits</span>
+      </button>
+
+      <div class="drawer-divider"></div>
+
+      <button type="button" class="drawer-item danger" id="drawerSignOutBtn">
+        <span class="drawer-icon" aria-hidden="true">🚪</span>
+        <span class="drawer-text">
+          <strong>Sign Out</strong>
+          <small id="signOutSubtext">Clear encrypted session safely</small>
+        </span>
+      </button>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="vault-chip">
+        <span>☁️ Encrypted Cloud Storage</span>
+        <strong id="drawerCloudState">Active &amp; Verified</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content: Immediately Showcases Restaurant Infrastructure (Traditional + Modernised) -->
+  <main id="top">
+    <!-- Hero: First Sight Upon Opening Website -->
+    <section class="hero-section">
+      <div class="hero-media">
+        <img
+          src="/assets/hero-infrastructure.jpg"
+          alt="Peaceful Place interior blending carved dark teak pillars and sandstone arches with sleek floor-to-ceiling glass and brushed brass lighting"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content container">
+        <div class="hero-card">
+          <p class="eyebrow light">Architectural Dining Infrastructure</p>
+          <h1>Where <em>Carved Heritage</em> Meets <em>Acoustic Glass</em></h1>
+          <p class="hero-lead">
+            Slow down, breathe deeply, and leave the rush of the city at the doorway. Beneath warm timber arches,
+            tranquil water reflections, and sunlit glass canopies, every quiet table is shaped for unhurried
+            conversation, comforting flavors, and complete peace of mind.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#infrastructure" class="btn btn-primary">Explore Infrastructure</a>
+            <button type="button" class="btn btn-brass" data-open-panel="prebooking">
+              Check Seats &amp; Prebook
+            </button>
+            <a href="#concierge" class="btn btn-ghost">Easy Guest Communication</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong id="liveClockMetric">Live Service</strong>
+              <span>Current Local Time · Open Today</span>
+            </div>
+            <div class="metric">
+              <strong id="liveSeatsMetric"><span class="live-dot" aria-hidden="true"></span> 14 Tables / 60 Seats</strong>
+              <span>Live Real-Time Seat Availability</span>
+            </div>
+            <div class="metric">
+              <strong>PRIVATE</strong>
+              <span>Encrypted Cloud History</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infrastructure Gallery: Traditional Craft + Modernised Engineering -->
+    <section id="infrastructure" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Spatial Infrastructure</p>
+          <h2>Traditional Soul, Modernised Engineering</h2>
+          <p class="section-desc">
+            Every wing pairs tactile heritage craftsmanship with contemporary acoustic, thermal, and privacy architecture.
+            Inspect each space below or open the top-right <strong>☰</strong> menu to prebook seats.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline" data-open-panel="prebooking">
+          Live Seat Availability &rarr;
+        </button>
+      </div>
+
+      <div id="zonesGrid" class="zones-grid">
+        <!-- Populated cleanly from /api/infrastructure -->
+      </div>
+
+      <!-- Interactive Architectural Floor Blueprint -->
+      <div class="blueprint-panel">
+        <div class="blueprint-copy">
+          <p class="eyebrow">Architectural Blueprint</p>
+          <h3>Designed for Flow &amp; Client Discretion</h3>
+          <p>
+            Guests arriving for <strong>Private Sanctum Suites</strong> enter via a dedicated jali-screened corridor
+            with acoustic wall seals, while the <strong>Heritage Courtyard</strong> and <strong>Glass Pavilion</strong>
+            open onto a central tranquil reflection pool beneath a retractable glass sky-canopy.
+          </p>
+          <ul class="blueprint-points">
+            <li><strong>Acoustic Separation:</strong> Sound-dampening wool panels &amp; double-glazed partitions keep conversations private.</li>
+            <li><strong>Discretion Token Entry:</strong> Opt into Discretion Mode in your profile so host desks never display your full name.</li>
+            <li><strong>Zero-Clutter Comfort:</strong> Adaptive warm lighting and concealed climate diffusers across traditional stonework.</li>
+          </ul>
+        </div>
+        <div class="blueprint-diagram" aria-label="Architectural floor plan diagram">
+          <svg viewBox="0 0 520 300" class="floor-svg" role="img">
+            <rect x="10" y="10" width="500" height="280" rx="14" fill="#1F1915" stroke="#B88A44" stroke-width="1.5" />
+            <!-- Heritage Courtyard -->
+            <rect x="28" y="28" width="215" height="125" rx="8" fill="#2A221C" stroke="#D4AF6E" stroke-width="1.2" />
+            <circle cx="135" cy="90" r="24" fill="#1B3033" stroke="#7FA6A3" stroke-width="1.2" />
+            <text x="135" y="50" text-anchor="middle" fill="#F4ECE1" font-size="11" font-weight="600">HERITAGE COURTYARD</text>
+            <text x="135" y="94" text-anchor="middle" fill="#B8D4D1" font-size="9">Lotus Pool</text>
+            <text x="135" y="138" text-anchor="middle" fill="#C9B9A3" font-size="9">C1 · C2 · C3 · C4 (Retractable Glass)</text>
+
+            <!-- Glass Pavilion -->
+            <rect x="262" y="28" width="230" height="125" rx="8" fill="#22272B" stroke="#8FB4C4" stroke-width="1.2" />
+            <text x="377" y="54" text-anchor="middle" fill="#EAF2F6" font-size="11" font-weight="600">GLASS PAVILION (ATELIER)</text>
+            <text x="377" y="88" text-anchor="middle" fill="#A9C4D1" font-size="9">Cantilevered Low-Iron Glass</text>
+            <text x="377" y="138" text-anchor="middle" fill="#B8C7D1" font-size="9">P1 · P2 · P3 · P4 (Travertine Wing)</text>
+
+            <!-- Private Sanctum Suites -->
+            <rect x="28" y="170" width="265" height="102" rx="8" fill="#291E19" stroke="#C78A5B" stroke-width="1.4" />
+            <text x="160" y="196" text-anchor="middle" fill="#F6E8DA" font-size="11" font-weight="600">PRIVATE SANCTUM SUITES</text>
+            <text x="160" y="220" text-anchor="middle" fill="#DFBA9B" font-size="9">Jali Timber Screens · Acoustic Isolation</text>
+            <text x="160" y="252" text-anchor="middle" fill="#D5A680" font-size="9">S1 Noor · S2 Zayra · S3 Royal Vault</text>
+
+            <!-- Brass & Stone Veranda -->
+            <rect x="310" y="170" width="182" height="102" rx="8" fill="#25211A" stroke="#B88A44" stroke-width="1.2" />
+            <text x="401" y="196" text-anchor="middle" fill="#F4ECE1" font-size="11" font-weight="600">BRASS VERANDA</text>
+            <text x="401" y="220" text-anchor="middle" fill="#D4C2A6" font-size="9">Sandstone Balustrade</text>
+            <text x="401" y="252" text-anchor="middle" fill="#C9B9A3" font-size="9">V1 · V2 · V3</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Easy Customer Communication Interface -->
+    <section id="concierge" class="section section-tinted">
+      <div class="container concierge-layout">
+        <div class="concierge-info">
+          <p class="eyebrow">Effortless Communication</p>
+          <h2>Direct Guest Concierge</h2>
+          <p>
+            Need a quiet table for a confidential conversation, allergy-safe preparation, wheelchair access,
+            or a custom celebration setup? Message our floor host directly with one tap — every conversation
+            is encrypted and saved safely with your cloud profile.
+          </p>
+
+          <div class="quick-topics" id="quickTopicButtons">
+            <button type="button" class="topic-chip" data-topic="Private Seating & Discretion" data-preset="We would like a quiet acoustic suite with Discretion Mode enabled.">
+              🔒 Request Private Suite
+            </button>
+            <button type="button" class="topic-chip" data-topic="Dietary & Allergy Notes" data-preset="Could you confirm allergen-isolated preparation for our table?">
+              🌿 Dietary / Allergy Request
+            </button>
+            <button type="button" class="topic-chip" data-topic="Arrival & Timing" data-preset="Can we arrange early tea service 15 minutes before our reservation slot?">
+              🕰️ Arrival Timing Request
+            </button>
+            <button type="button" class="topic-chip" data-topic="Infrastructure Tour" data-preset="We would love a brief architectural walkthrough of the Heritage Courtyard.">
+              🏛️ Architecture Walkthrough
+            </button>
+          </div>
+
+          <div class="security-assurances">
+            <div class="assurance-item">
+              <strong>End-to-Vault Encryption</strong>
+              <span>Messages &amp; personal details HANDELED WITH CARE.</span>
+            </div>
+            <div class="assurance-item">
+              <strong>Zero Third-Party Tracking</strong>
+              <span>No ad trackers, no public guest lists, strict SameSite=Strict HttpOnly sessions.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concierge-chat-box">
+          <div class="chat-header">
+            <div>
+              <strong>Peaceful Place Concierge</strong>
+              <small id="chatAuthHint">Encrypted direct line · Instant acknowledgement</small>
+            </div>
+            <button type="button" id="clearChatBtn" class="btn-text hidden">Clear Thread</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite">
+            <div class="msg msg-concierge">
+              <div class="msg-meta">Concierge · Encrypted Channel</div>
+              <p>Welcome to Peaceful Place. Ask us anything about seating, privacy suites, dietary care, or heritage dining.</p>
+            </div>
+          </div>
+
+          <form id="conciergeForm" class="chat-form">
+            <input
+              type="text"
+              id="chatTopicInput"
+              class="chat-topic-input"
+              placeholder="Topic (e.g., Private Seating, Dietary Care)"
+              value="General Guest Inquiry"
+              maxlength="80"
+            />
+            <div class="chat-input-row">
+              <input
+                type="text"
+                id="chatTextInput"
+                class="chat-text-input"
+                placeholder="Write a message to our concierge..."
+                required
+                maxlength="1000"
+              />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Cloud Storage Guarantee -->
+    <section class="section container privacy-showcase">
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <span class="priv-icon" aria-hidden="true">🛡️</span>
+
+        </div>
+        <div class="privacy-card">
+          <span class="priv-icon" aria-hidden="true">☁️</span>
+          
+        </div>
+        <div class="privacy-card">
+          <span class="priv-icon" aria-hidden="true">🕶️</span>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Peaceful Place</strong> — Traditional Heritage Craft &amp; Modernised Glass Architecture
+      </div>
+      <div class="footer-note">
+        Protected by  Cloud Vault · Use <strong>☰</strong> in the top-right corner for Prebooking, Account, Profile &amp; History
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client Workspace Modal (Prebooking | Account | Basic Customer Profile | History) -->
+  <div id="workspaceModal" class="workspace-modal hidden" role="dialog" aria-modal="true" aria-labelledby="workspaceTitle">
+    <div class="workspace-shell">
+      <div class="workspace-topbar">
+        <div class="workspace-tabs" role="tablist">
+          <button type="button" class="ws-tab" data-panel-tab="prebooking" role="tab">Prebooking</button>
+          <button type="button" class="ws-tab" data-panel-tab="account" role="tab">Account</button>
+          <button type="button" class="ws-tab" data-panel-tab="profile" role="tab">Basic Customer Profile</button>
+          <button type="button" class="ws-tab" data-panel-tab="history" role="tab">History</button>
+        </div>
+        <button type="button" id="closeWorkspaceBtn" class="icon-close-btn" aria-label="Close panel">&times;</button>
+      </div>
+
+      <div class="workspace-body">
+        <h2 id="workspaceTitle" class="sr-only">Client Workspace</h2>
+
+        <!-- 1. PREBOOKING PANEL (Seat Availability + Booking Option) -->
+        <section id="panel-prebooking" class="ws-panel hidden">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Real-Time Floor Ledger</p>
+              <h3>Prebooking &amp; Seat Availability</h3>
+              <p class="panel-sub">Select your preferred date and dining timing to inspect live table &amp; seat availability across all four zones.</p>
+            </div>
+            <div class="avail-summary-pill" id="availSummaryPill">Loading seats...</div>
+          </div>
+
+          <div class="prebook-controls">
+            <label class="field">
+              <span>Visit Date</span>
+              <input type="date" id="bookingDateInput" />
+            </label>
+            <div class="field field-slots">
+              <span>Dining Timing Slot</span>
+              <div id="timeSlotsContainer" class="slots-row"></div>
+            </div>
+          </div>
+
+          <div id="availabilityGrid" class="availability-grid"></div>
+
+          <form id="bookingForm" class="booking-confirm-box">
+            <div class="booking-selected-info">
+              <strong id="selectedTableLabel">Select an available table above to prebook</strong>
+              <small id="selectedTableMeta">All reservations are stored securely in your encrypted cloud vault.</small>
+            </div>
+
+            <div class="booking-fields">
+              <label class="field">
+                <span>Guests</span>
+                <select id="bookingPartySize">
+                  <option value="2">2 Guests</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Private Note (Encrypted)</span>
+                <input type="text" id="bookingNotes" placeholder="Anniversary, quiet corner, allergy..." maxlength="300" />
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="bookingDiscretion" checked />
+                <span>Enable Discretion Token</span>
+              </label>
+
+              <button type="submit" id="confirmBookingBtn" class="btn btn-primary" disabled>
+                Confirm Prebooking
+              </button>
+            </div>
+
+            <p id="bookingAuthNotice" class="inline-notice hidden">
+              Sign in or register in <button type="button" class="link-btn" data-open-panel="account">Account</button> (or use 1-click Demo Guest) to lock in your encrypted reservation.
+            </p>
+          </form>
+        </section>
+
+        <!-- 2. ACCOUNT PANEL (Sign In / Register / Cloud Security Vault) -->
+        <section id="panel-account" class="ws-panel hidden">
+          <div id="accountSignedOutView">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Zero-Leak Client Security</p>
+                <h3>Private Guest Account</h3>
+                <p class="panel-sub">Your profile, visit dates, timings, and visit count are encrypted with  before cloud storage.</p>
+              </div>
+              <button type="button" id="demoLoginBtn" class="btn btn-brass">
+                1-Click Demo Guest (Aria · 4 Visits)
+              </button>
+            </div>
+
+            <div class="auth-columns">
+              <form id="loginForm" class="auth-card">
+                <h4>Sign In</h4>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="loginEmail" required placeholder="you@example.com" />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <input type="password" id="loginPassword" required placeholder="••••••••" />
+                </label>
+                <button type="submit" class="btn btn-primary full-width">Sign In Securely</button>
+                <p class="hint-text">Demo credentials: <code>aria.mehta@aangan-guest.com</code> / <code>SanctumGuest#2026</code></p>
+              </form>
+
+              <form id="registerForm" class="auth-card">
+                <h4>Create Encrypted Account</h4>
+                <label class="field">
+                  <span>Full Name</span>
+                  <input type="text" id="regName" required minlength="2" placeholder="Your name" />
+                </label>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="regEmail" required placeholder="you@example.com" />
+                </label>
+                <label class="field">
+                  <span>Phone (Optional, Masked)</span>
+                  <input type="tel" id="regPhone" placeholder="+91 98..." />
+                </label>
+                <label class="field">
+                  <span>Password (min 8 chars)</span>
+                  <input type="password" id="regPassword" required minlength="8" placeholder="Create strong password" />
+                </label>
+                <label class="checkbox-field">
+                  <input type="checkbox" id="regDiscretion" checked />
+                  <span>Enable Private Discretion Mode by default</span>
+                </label>
+                <button type="submit" class="btn btn-outline full-width">Create Private Vault</button>
+              </form>
+            </div>
+          </div>
+
+          <div id="accountSignedInView" class="hidden">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Authenticated Session</p>
+                <h3 id="acctWelcomeName">Guest Account</h3>
+                <p class="panel-sub" id="acctTierLine">Member · Encrypted Session Active</p>
+              </div>
+              <div class="acct-actions">
+                <button type="button" id="exportDataBtn" class="btn btn-outline">Export My Cloud Data (JSON)</button>
+                <button type="button" id="acctSignOutBtn" class="btn btn-danger-outline">Sign Out</button>
+              </div>
+            </div>
+
+            <div class="vault-inspector">
+              <h4>☁️ Cloud Storage &amp; Security Telemetry</h4>
+              <div id="vaultTelemetryGrid" class="telemetry-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. BASIC CUSTOMER PROFILE PANEL -->
+        <section id="panel-profile" class="ws-panel hidden">
+          <div id="profileAuthGate" class="auth-gate hidden">
+            <h3>Sign In to View Your Basic Customer Profile</h3>
+            <p>To protect client privacy, profile details remain encrypted and accessible only to your authenticated session.</p>
+            <div class="gate-actions">
+              <button type="button" class="btn btn-primary" data-open-panel="account">Go to Account / Sign In</button>
+            </div>
+          </div>
+
+          <div id="profileContent" class="hidden">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Privacy-First Identity</p>
+                <h3>Basic Customer Profile</h3>
+                <p class="panel-sub">Contact fields are masked by default. Toggle visibility only when needed.</p>
+              </div>
+              <button type="button" id="toggleRevealBtn" class="btn btn-outline">
+                👁️ Reveal Masked Contact
+              </button>
+            </div>
+
+            <form id="profileForm" class="profile-form-grid">
+              <label class="field">
+                <span>Full Name</span>
+                <input type="text" id="profFullName" required minlength="2" />
+              </label>
+
+              <label class="field">
+                <span>Email (Read-Only Identity)</span>
+                <input type="text" id="profEmail" readonly class="readonly-input" />
+              </label>
+
+              <label class="field">
+                <span>Phone Number</span>
+                <input type="text" id="profPhone" placeholder="Reveal to edit or enter new number" />
+              </label>
+
+              <label class="field">
+                <span>Preferred Infrastructure Wing</span>
+                <select id="profZone">
+                  <option value="courtyard">The Heritage Courtyard</option>
+                  <option value="pavilion">The Glass Pavilion (Atelier)</option>
+                  <option value="sanctum">Private Sanctum Suites</option>
+                  <option value="veranda">Brass &amp; Stone Veranda</option>
+                </select>
+              </label>
+
+              <label class="field field-span-2">
+                <span>Dietary, Seating &amp; Accessibility Preferences</span>
+                <textarea id="profDietary" rows="2" maxlength="400" placeholder="Allergies, preferred lighting, quiet seating..."></textarea>
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="profDiscretion" />
+                <span>Private Discretion Mode (Mask name on floor host desk)</span>
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="profConsent" />
+                <span>Store encrypted visit timing &amp; preferences in Cloud Vault</span>
+              </label>
+
+              <div class="field-span-2 form-submit-row">
+                <span class="meta-pill" id="profMemberMeta">Loyalty Tier</span>
+                <button type="submit" class="btn btn-primary">Save Encrypted Profile</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. HISTORY PANEL (Visit Dates, Timings, How Many Times Visited) -->
+        <section id="panel-history" class="ws-panel hidden">
+          <div id="historyAuthGate" class="auth-gate hidden">
+            <h3>Sign In to View Your Visit History</h3>
+            <p>Your visit dates, dining timings, and total visit count are stored securely inside your personal cloud vault.</p>
+            <div class="gate-actions">
+              <button type="button" class="btn btn-primary" data-open-panel="account">Go to Account / Sign In</button>
+            </div>
+          </div>
+
+          <div id="historyContent" class="hidden">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Encrypted Cloud Visit Ledger</p>
+                <h3>Visit &amp; Prebooking History</h3>
+                <p class="panel-sub">Tracks when you visited, exact dining timing, and total visits safely in cloud storage.</p>
+              </div>
+              <button type="button" class="btn btn-brass" data-open-panel="prebooking">+ New Prebooking</button>
+            </div>
+
+            <div class="stats-row" id="visitStatsRow"></div>
+            <div id="visitHistoryList" class="history-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Concierge Quick Pill -->
+  <a href="#concierge" class="floating-concierge" aria-label="Jump to Guest Concierge Communication">
+    💬 Concierge
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
