@@ -187,7 +187,7 @@ if (isMainEntrypoint()) {
       console.error('Server startup error:', err);
       process.exit(1);
     });
-    server.listen(CONFIG.port, CONFIG.host, () => {
+    server.listen(process.env.PORT || 3000, '0.0.0.0', () => {
       console.log(`Peaceful Place listening at http://${CONFIG.host}:${CONFIG.port}`);
       console.log(`Cloud Vault Provider: ${CONFIG.cloud.provider} (AES-256-GCM encrypted)`);
     });
