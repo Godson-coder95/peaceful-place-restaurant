@@ -3,9 +3,9 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONFIG, PUBLIC_DIR } from './src/config.mjs';
-import { dataStore } from './src/dataStore.mjs';
-import { handleApiRoute } from './src/routes.mjs';
+import { CONFIG, PUBLIC_DIR } from '.config.mjs';
+import { dataStore } from '.dataStore.mjs';
+import { handleApiRoute } from '.routes.mjs';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
