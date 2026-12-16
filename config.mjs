@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const ROOT_DIR = __dirname ? path.resolve(__dirname, '..') : process.cwd();
-export const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+export const ROOT_DIR = __dirname;
+export const PUBLIC_DIR = ROOT_DIR;
 
 function resolveWritableDataDir() {
   const preferred = process.env.AANGAN_DATA_DIR
