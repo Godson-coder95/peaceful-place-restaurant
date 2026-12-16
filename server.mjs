@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG } from './config.mjs';
 import { dataStore } from './dataStore.mjs';
 import { handleApiRoute } from './routes.mjs';
-const PUBLIC_DIR = path.dirname(fileURLTopath(import.meta.url));
+const PUBLIC_DIR = path.dirname(fileURLToPath(import.meta.url));
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
