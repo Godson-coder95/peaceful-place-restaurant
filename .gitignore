@@ -1,0 +1,6 @@
+# Environment secrets & local encrypted vault data (never upload to public GitHub)
+.env
+data/
+node_modules/
+.DS_Store
+Thumbs.db

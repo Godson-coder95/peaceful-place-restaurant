@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: peaceful-place-restaurant
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: APP_MASTER_KEY
+        generateValue: true
+      - key: SESSION_HMAC_SECRET
+        generateValue: true
