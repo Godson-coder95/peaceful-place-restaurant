@@ -24,9 +24,9 @@
     </a>
 
     <div class="header-right">
-      <div class="privacy-pill" title="Client profiles, visit logs, and messages are encrypted with ">
+      <div class="privacy-pill" title="Client profiles, visit logs, and messages are encrypted with AES-256-GCM">
         <span class="shield-dot" aria-hidden="true"></span>
-        <span>Privault Vault</span>
+        <span>AES-256-GCM Vault</span>
       </div>
 
       <a href="#infrastructure" class="header-link">Infrastructure</a>
@@ -163,7 +163,10 @@
               <strong id="liveSeatsMetric"><span class="live-dot" aria-hidden="true"></span> 14 Tables / 60 Seats</strong>
               <span>Live Real-Time Seat Availability</span>
             </div>
-           
+            <div class="metric">
+              <strong>AES-256-GCM</strong>
+              <span>Encrypted Cloud History</span>
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +270,7 @@
           <div class="security-assurances">
             <div class="assurance-item">
               <strong>End-to-Vault Encryption</strong>
-              <span>Messages &amp; personal details encrypted at rest using handled with care.</span>
+              <span>Messages &amp; personal details encrypted at rest using AES-256-GCM.</span>
             </div>
             <div class="assurance-item">
               <strong>Zero Third-Party Tracking</strong>
@@ -328,7 +331,7 @@
         <div class="privacy-card">
           <span class="priv-icon" aria-hidden="true">☁️</span>
           <h3>Encrypted Cloud Storage</h3>
-          <p>Client profiles, visit dates, exact timings, and visit counts are stored with SHA-256 checksums before cloud persistence.</p>
+          <p>Client profiles, visit dates, exact timings, and visit counts are sealed in AES-256-GCM envelopes with SHA-256 checksums before cloud persistence.</p>
         </div>
         <div class="privacy-card">
           <span class="priv-icon" aria-hidden="true">🕶️</span>
