@@ -354,7 +354,7 @@ function syncClientUI() {
     els.drawerVisitsBadge.textContent = `${c.visitStats.totalVisits} visits`;
     els.drawerVisitsBadge.classList.remove('hidden');
     els.signOutSubtext.textContent = `Signed in as ${c.profile.rawEmailHint}`;
-    els.drawerCloudState.textContent = `Synced · ${c.cloudVault?.algorithm?.toUpperCase() || 'AES-256-GCM'}`;
+    els.drawerCloudState.textContent = `Synced`;
     els.chatAuthHint.textContent = `Private vault thread for ${c.profile.fullName}`;
     els.clearChatBtn.classList.remove('hidden');
   }
