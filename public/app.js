@@ -345,7 +345,7 @@ function syncClientUI() {
     els.drawerSubStatus.textContent = 'Sign in to access your encrypted vault';
     els.drawerVisitsBadge.classList.add('hidden');
     els.signOutSubtext.textContent = 'No active session';
-    els.drawerCloudState.textContent = 'AES-256-GCM Ready';
+    
     els.chatAuthHint.textContent = 'Encrypted direct line · Sign in to save in your history';
     els.clearChatBtn.classList.add('hidden');
   } else {
