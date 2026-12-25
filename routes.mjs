@@ -226,13 +226,23 @@ export async function handleApiRoute(req, res, urlObj) {
         dataStore.getSeatAvailability(body.date, body.timeSlot),
       ]);
 
-      // Notify owner via email asynchronously without blocking or failing the guest booking
-      notifyOwnerOfBooking({
-        booking: result.booking,
-        guest: clientRecord?.profile || {},
-      }).catch((err) => {
+      // Await owner email notification (capped at 4.5s) so serverless/Render delivery completes reliably
+      try {
+        const notifyStatus = await Promise.race([
+          notifyOwnerOfBooking({
+            booking: result.booking,
+            guest: clientRecord?.profile || {},
+          }),
+          new Promise((resolve) => setTimeout(() => resolve({ sent: false, reason: 'timeout' }), 4500)),
+        ]);
+        if (notifyStatus?.sent) {
+          console.log(`Booking email sent for ${result.booking.id} via ${notifyStatus.channels.join(', ')}`);
+        } else {
+          console.warn(`Booking email not sent for ${result.booking.id}: ${notifyStatus?.reason || 'unknown'}`);
+        }
+      } catch (err) {
         console.error('Owner booking notification failed:', err.message);
-      });
+      }
 
       return sendJson(res, 201, { booking: result.booking, syncInfo: result.syncInfo, client, availability });
     }
