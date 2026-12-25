@@ -134,13 +134,26 @@ class DataStore {
     if (this.initialized) return;
     await cloudStorage.init();
 
-    let index = await cloudStorage.getEncryptedObject('users-index');
+    let index = null;
+    try {
+      index = await cloudStorage.getEncryptedObject('users-index');
+    } catch (err) {
+      console.warn('Vault key mismatch on startup; reinitializing clean vault:', err.message);
+      await cloudStorage.resetLocalVault();
+      index = null;
+    }
     if (!index) {
       index = { usersByEmail: {}, usersById: {} };
       await cloudStorage.putEncryptedObject('users-index', index, 'users-index');
     }
 
-    let bookingsLedger = await cloudStorage.getEncryptedObject('bookings-ledger');
+    let bookingsLedger = null;
+    try {
+      bookingsLedger = await cloudStorage.getEncryptedObject('bookings-ledger');
+    } catch (err) {
+      console.warn('Bookings ledger key mismatch on startup; reinitializing ledger:', err.message);
+      bookingsLedger = null;
+    }
     if (!bookingsLedger) {
       const today = todayIsoDate();
       bookingsLedger = {

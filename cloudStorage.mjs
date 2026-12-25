@@ -110,6 +110,16 @@ export class EncryptedCloudStorage {
     await fs.mkdir(VAULT_DIR, { recursive: true });
   }
 
+  async resetLocalVault() {
+    const backupDir = `${VAULT_DIR}-bak-${Date.now()}`;
+    try {
+      await fs.rename(VAULT_DIR, backupDir);
+    } catch {
+      await fs.rm(VAULT_DIR, { recursive: true, force: true });
+    }
+    await fs.mkdir(VAULT_DIR, { recursive: true });
+  }
+
   getObjectPath(objectKey) {
     const safeName = objectKey.replace(/[^a-zA-Z0-9._-]/g, '_');
     return path.join(VAULT_DIR, `${safeName}.enc.json`);
