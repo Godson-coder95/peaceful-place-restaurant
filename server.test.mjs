@@ -11,6 +11,7 @@ process.env.AANGAN_DATA_DIR = tmpDir;
 const { createAppServer } = await import('../server.mjs');
 const { dataStore } = await import('../src/dataStore.mjs');
 const { encryptEnvelope, decryptEnvelope } = await import('../src/security.mjs');
+const { buildBookingEmailContent, notifyOwnerOfBooking } = await import('../src/mailer.mjs');
 
 await dataStore.init();
 
@@ -47,6 +48,7 @@ test('Landing serves infrastructure HTML and security headers', async () => {
   const html = await res.text();
   assert.ok(html.includes('Where <em>Carved Heritage</em> Meets <em>Acoustic Glass</em>'));
   assert.ok(html.includes('menuToggleBtn'));
+  assert.ok(!/AES-256-GCM|scrypt|HMAC-SHA256|SHA-256|SameSite=Strict|privacy-showcase/i.test(html));
 });
 
 test('Unauthenticated client cannot read private profile or history', async () => {
@@ -137,4 +139,46 @@ test('Full flow: register -> masked profile -> seat availability -> prebooking -
   assert.equal(logoutRes.status, 200);
   const clearCookie = logoutRes.headers.get('set-cookie');
   assert.ok(clearCookie.includes('Max-Age=0'));
+});
+
+test('Owner booking email formatter builds full reservation alert and skips cleanly when unconfigured', async () => {
+  const email = buildBookingEmailContent({
+    booking: {
+      id: 'res-test-1',
+      date: '2026-12-30',
+      arrivalTime: '08:00 PM',
+      departureTime: '09:30 PM',
+      zoneName: 'Private Sanctum Suites',
+      tableCode: 'S1',
+      partySize: 4,
+      discretionMode: true,
+      notes: 'Quiet corner table',
+      recordedAt: '2026-12-25T16:00:00.000Z',
+    },
+    guest: {
+      fullName: 'Kabir Sen',
+      email: 'kabir@example.com',
+      phone: '+91 98111 22334',
+    },
+  });
+  assert.ok(email.subject.includes('S1'));
+  assert.ok(email.text.includes('Kabir Sen'));
+  assert.ok(email.html.includes('Private Sanctum Suites'));
+
+  const result = await notifyOwnerOfBooking({
+    booking: {
+      id: 'res-test-1',
+      date: '2026-12-30',
+      arrivalTime: '08:00 PM',
+      departureTime: '09:30 PM',
+      zoneName: 'Private Sanctum Suites',
+      tableCode: 'S1',
+      partySize: 4,
+      discretionMode: true,
+      notes: '',
+      recordedAt: '2026-12-25T16:00:00.000Z',
+    },
+    guest: { fullName: 'Kabir Sen', email: 'kabir@example.com' },
+  });
+  assert.equal(result.sent, false);
 });

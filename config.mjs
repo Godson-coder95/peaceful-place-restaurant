@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const ROOT_DIR = __dirname;
-export const PUBLIC_DIR = ROOT_DIR;
+export const ROOT_DIR = __dirname ? path.resolve(__dirname, '..') : process.cwd();
+export const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 function resolveWritableDataDir() {
   const preferred = process.env.AANGAN_DATA_DIR
@@ -98,5 +98,20 @@ export const CONFIG = {
     bucket: process.env.CLOUD_STORAGE_BUCKET || 'aangan-client-vault',
     accessKey: process.env.CLOUD_STORAGE_ACCESS_KEY || '',
     secretKey: process.env.CLOUD_STORAGE_SECRET_KEY || '',
+  },
+  notifications: {
+    notifyEmail: (process.env.NOTIFY_EMAIL || '').trim(),
+    fromEmail: (
+      process.env.NOTIFY_FROM_EMAIL ||
+      (process.env.RESEND_API_KEY ? 'onboarding@resend.dev' : '') ||
+      process.env.SMTP_USER ||
+      'reservations@peacefulplace.local'
+    ).trim(),
+    resendApiKey: (process.env.RESEND_API_KEY || '').trim(),
+    smtpHost: (process.env.SMTP_HOST || '').trim(),
+    smtpPort: Number(process.env.SMTP_PORT || 465),
+    smtpUser: (process.env.SMTP_USER || '').trim(),
+    smtpPass: (process.env.SMTP_PASS || '').trim(),
+    webhookUrl: (process.env.BOOKING_WEBHOOK_URL || '').trim(),
   },
 };

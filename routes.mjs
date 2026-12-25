@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { CONFIG } from './config.mjs';
 import { dataStore, RESTAURANT_ZONES, TIME_SLOTS } from './dataStore.mjs';
+import { notifyOwnerOfBooking } from './mailer.mjs';
 import {
   buildSessionCookie,
   createRateLimiter,
@@ -219,8 +220,20 @@ export async function handleApiRoute(req, res, urlObj) {
     if (req.method === 'POST' && pathname === '/api/bookings') {
       const body = await readJsonBody(req);
       const result = await dataStore.createPrebooking(userId, body);
-      const client = await dataStore.getSanitizedClientView(userId, { revealSensitive: false });
-      const availability = await dataStore.getSeatAvailability(body.date, body.timeSlot);
+      const [clientRecord, client, availability] = await Promise.all([
+        dataStore.getClientRecord(userId),
+        dataStore.getSanitizedClientView(userId, { revealSensitive: false }),
+        dataStore.getSeatAvailability(body.date, body.timeSlot),
+      ]);
+
+      // Notify owner via email asynchronously without blocking or failing the guest booking
+      notifyOwnerOfBooking({
+        booking: result.booking,
+        guest: clientRecord?.profile || {},
+      }).catch((err) => {
+        console.error('Owner booking notification failed:', err.message);
+      });
+
       return sendJson(res, 201, { booking: result.booking, syncInfo: result.syncInfo, client, availability });
     }
 

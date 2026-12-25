@@ -27,3 +27,18 @@ You can register a brand new private account or click **1-Click Demo Guest** ins
 ```powershell
 npm test
 ```
+
+## Owner Email Alerts on Booking
+
+To receive an email whenever any guest reserves a table, set these environment variables in your host dashboard (Render / Vercel / `.env`):
+
+- **Option A (Resend API — recommended on cloud hosts):**
+  - `NOTIFY_EMAIL` = your owner inbox address (must match your Resend signup email if using `onboarding@resend.dev`)
+  - `NOTIFY_FROM_EMAIL` = `onboarding@resend.dev` (or a verified sender on your own domain)
+  - `RESEND_API_KEY` = your Resend API key
+- **Option B (Direct SMTP, e.g. Gmail App Password):**
+  - `NOTIFY_EMAIL` = your owner inbox address
+  - `SMTP_HOST` = `smtp.gmail.com`
+  - `SMTP_PORT` = `465`
+  - `SMTP_USER` = your Gmail address
+  - `SMTP_PASS` = your 16-character Gmail App Password

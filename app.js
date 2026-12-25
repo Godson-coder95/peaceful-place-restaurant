@@ -188,7 +188,9 @@ function renderInfrastructure() {
     const totalSeats = zone.tables.reduce((acc, t) => acc + t.seats, 0);
     const openSeats = availZone ? availZone.availableSeats : totalSeats;
 
-    const card = el('article', 'zone-card');
+    const card = el('article', 'zone-card reveal-3d');
+    const sheen = el('div', 'card-sheen');
+    sheen.setAttribute('aria-hidden', 'true');
 
     const imgWrap = el('div', 'zone-img-wrap');
     const img = document.createElement('img');
@@ -222,9 +224,11 @@ function renderInfrastructure() {
     footer.appendChild(bookBtn);
 
     body.append(blend, footer);
-    card.append(imgWrap, body);
+    card.append(sheen, imgWrap, body);
+    attach3DTilt(card);
     els.zonesGrid.appendChild(card);
   }
+  observeRevealTargets();
 }
 
 /* Prebooking & Seat Availability */
@@ -300,7 +304,7 @@ function updateBookingSelectionUI() {
   const tbl = state.selectedTable;
   if (!tbl) {
     els.selectedTableLabel.textContent = 'Select an available table above to prebook';
-    els.selectedTableMeta.textContent = 'All reservations are stored securely in your encrypted cloud vault.';
+    els.selectedTableMeta.textContent = 'Reservations are confirmed immediately and kept strictly private.';
     els.confirmBookingBtn.disabled = true;
     els.bookingAuthNotice.classList.toggle('hidden', Boolean(state.client));
     return;
@@ -342,11 +346,11 @@ function syncClientUI() {
   const c = state.client;
   if (!c) {
     els.drawerGreeting.textContent = 'Welcome, Guest';
-    els.drawerSubStatus.textContent = 'Sign in to access your encrypted vault';
+    els.drawerSubStatus.textContent = 'Sign in or explore live seat availability';
     els.drawerVisitsBadge.classList.add('hidden');
     els.signOutSubtext.textContent = 'No active session';
-    els.drawerCloudState.textContent = 'AES-256-GCM Ready';
-    els.chatAuthHint.textContent = 'Encrypted direct line · Sign in to save in your history';
+    els.drawerCloudState.textContent = 'Active & Tracker-Free';
+    els.chatAuthHint.textContent = 'Private direct line · Sign in to save in your history';
     els.clearChatBtn.classList.add('hidden');
   } else {
     els.drawerGreeting.textContent = c.profile.fullName;
@@ -354,8 +358,8 @@ function syncClientUI() {
     els.drawerVisitsBadge.textContent = `${c.visitStats.totalVisits} visits`;
     els.drawerVisitsBadge.classList.remove('hidden');
     els.signOutSubtext.textContent = `Signed in as ${c.profile.rawEmailHint}`;
-    els.drawerCloudState.textContent = `Synced · ${c.cloudVault?.algorithm?.toUpperCase() || 'AES-256-GCM'}`;
-    els.chatAuthHint.textContent = `Private vault thread for ${c.profile.fullName}`;
+    els.drawerCloudState.textContent = 'Private Session Active';
+    els.chatAuthHint.textContent = `Private concierge thread for ${c.profile.fullName}`;
     els.clearChatBtn.classList.remove('hidden');
   }
 
@@ -375,18 +379,24 @@ function renderAccountPanel() {
   els.acctWelcomeName.textContent = c.profile.fullName;
   els.acctTierLine.textContent = `${c.profile.loyaltyTier} · Member since ${c.profile.memberSince} · ${c.visitStats.totalVisits} completed visits`;
 
-  const v = c.cloudVault || {};
-  const telemetry = [
-    { label: 'Encryption Cipher', value: (v.algorithm || 'aes-256-gcm').toUpperCase() },
-    { label: 'Cloud Storage Provider', value: v.provider || 'encrypted-cloud-vault' },
-    { label: 'Cloud Vault Bucket', value: v.bucket || 'aangan-client-vault' },
-    { label: 'Master Key Fingerprint', value: v.keyFingerprint || 'verified' },
-    { label: 'Integrity SHA-256', value: v.sha256 ? `${v.sha256.slice(0, 20)}...` : 'verified' },
-    { label: 'Last Cloud Encryption Sync', value: v.encryptedAt ? new Date(v.encryptedAt).toLocaleString() : 'Just now' },
+  const s = c.visitStats || {};
+  const zoneLabelMap = {
+    courtyard: 'The Heritage Courtyard',
+    pavilion: 'The Glass Pavilion (Atelier)',
+    sanctum: 'Private Sanctum Suites',
+    veranda: 'Brass & Stone Veranda',
+  };
+  const summaryCards = [
+    { label: 'Membership Tier', value: c.profile.loyaltyTier || 'Atelier Member' },
+    { label: 'Member Since', value: c.profile.memberSince || 'Today' },
+    { label: 'Completed Visits', value: `${s.totalVisits || 0} Visits` },
+    { label: 'Upcoming Bookings', value: `${s.upcomingBookings || 0} Active` },
+    { label: 'Preferred Wing', value: zoneLabelMap[c.profile.preferredZone] || 'The Heritage Courtyard' },
+    { label: 'Discretion Mode', value: c.profile.discretionMode ? 'Enabled (Private)' : 'Standard' },
   ];
 
   els.vaultTelemetryGrid.textContent = '';
-  for (const item of telemetry) {
+  for (const item of summaryCards) {
     const card = el('div', 'tel-card');
     card.appendChild(el('span', '', item.label));
     card.appendChild(el('strong', '', item.value));
@@ -474,7 +484,7 @@ function renderHistoryPanel() {
           });
           state.client = data.client;
           syncClientUI();
-          showToast('Visit checked in and encrypted to Cloud Storage.');
+          showToast('Visit marked as completed in your history.');
         } catch (err) {
           showToast(err.message);
         }
@@ -571,7 +581,7 @@ function bindEvents() {
   els.bookingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!state.client) {
-      showToast('Please sign in first to confirm your encrypted prebooking.');
+      showToast('Please sign in first to confirm your reservation.');
       openWorkspacePanel('account');
       return;
     }
@@ -598,7 +608,7 @@ function bindEvents() {
       renderAvailability();
       renderInfrastructure();
       syncClientUI();
-      showToast(`Confirmed ${data.booking.tableCode} on ${data.booking.date} (${data.booking.arrivalTime}) in Cloud Vault.`);
+      showToast(`Confirmed ${data.booking.tableCode} on ${data.booking.date} (${data.booking.arrivalTime}).`);
     } catch (err) {
       showToast(err.message);
     }
@@ -616,7 +626,7 @@ function bindEvents() {
       state.client = data.client;
       state.revealSensitive = false;
       syncClientUI();
-      showToast('Signed in as Demo Guest Aria Mehta (4 visits in Cloud Vault).');
+      showToast('Signed in as Demo Guest Aria Mehta (4 visits).');
     } catch (err) {
       showToast(err.message);
     }
@@ -659,7 +669,7 @@ function bindEvents() {
       state.revealSensitive = false;
       els.registerForm.reset();
       syncClientUI();
-      showToast('Private account created and encrypted in Cloud Storage.');
+      showToast('Private account created successfully.');
     } catch (err) {
       showToast(err.message);
     }
@@ -712,7 +722,7 @@ function bindEvents() {
       });
       state.client = data.client;
       syncClientUI();
-      showToast('Customer profile updated & encrypted to Cloud Storage.');
+      showToast('Customer profile updated.');
     } catch (err) {
       showToast(err.message);
     }
@@ -725,12 +735,12 @@ function bindEvents() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `aangan-vault-export-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `peaceful-place-export-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      showToast('Encrypted vault record exported securely.');
+      showToast('Personal account data exported.');
     } catch (err) {
       showToast(err.message);
     }
@@ -763,7 +773,7 @@ function bindEvents() {
       } else {
         appendLocalMessages(data.messages || []);
       }
-      showToast('Message delivered & encrypted.');
+      showToast('Message delivered to concierge.');
     } catch (err) {
       showToast(err.message);
     }
@@ -779,7 +789,7 @@ function bindEvents() {
         {
           sender: 'concierge',
           topic: 'Privacy Cleared',
-          text: 'Your message thread has been cleared from your cloud vault.',
+          text: 'Your message thread has been cleared.',
           timestamp: new Date().toISOString(),
         },
       ]);
@@ -787,6 +797,202 @@ function bindEvents() {
     } catch (err) {
       showToast(err.message);
     }
+  });
+}
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let revealObserver = null;
+
+function observeRevealTargets() {
+  const targets = document.querySelectorAll('.reveal-3d:not(.is-visible)');
+  if (!targets.length) return;
+  if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    targets.forEach((node) => node.classList.add('is-visible'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+  }
+  targets.forEach((node) => revealObserver.observe(node));
+}
+
+/* Realistic 3D Card Depth Tilt & Specular Sheen */
+function attach3DTilt(card) {
+  if (prefersReducedMotion) return;
+  let targetRx = 0;
+  let targetRy = 0;
+  let currentRx = 0;
+  let currentRy = 0;
+  let rafId = null;
+
+  function step() {
+    currentRx += (targetRx - currentRx) * 0.14;
+    currentRy += (targetRy - currentRy) * 0.14;
+    card.style.setProperty('--rx', `${currentRx.toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${currentRy.toFixed(2)}deg`);
+
+    if (Math.abs(targetRx - currentRx) > 0.03 || Math.abs(targetRy - currentRy) > 0.03) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      rafId = null;
+    }
+  }
+
+  card.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    targetRx = (0.5 - py) * 9;
+    targetRy = (px - 0.5) * 11;
+    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    card.style.setProperty('--lift', '-4px');
+    card.classList.add('is-tilting');
+    if (!rafId) rafId = requestAnimationFrame(step);
+  });
+
+  card.addEventListener('pointerleave', () => {
+    targetRx = 0;
+    targetRy = 0;
+    card.style.setProperty('--lift', '0px');
+    card.classList.remove('is-tilting');
+    if (!rafId) rafId = requestAnimationFrame(step);
+  });
+}
+
+/* 3D Hero Ambient Depth Particles & Subtle Pointer Parallax */
+function initHeroAmbientDepth() {
+  if (prefersReducedMotion) return;
+  const heroCard = document.getElementById('heroCard');
+  const heroSection = document.querySelector('.hero-section');
+  const canvas = document.getElementById('heroDepthCanvas');
+
+  if (heroSection && heroCard) {
+    heroSection.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = heroSection.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      heroCard.style.transform = `perspective(1400px) rotateX(${(-ny * 3.2).toFixed(2)}deg) rotateY(${(nx * 4.2).toFixed(2)}deg) translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 6).toFixed(1)}px, 0)`;
+    });
+    heroSection.addEventListener('pointerleave', () => {
+      heroCard.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+    });
+  }
+
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const motes = Array.from({ length: 34 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    z: 0.2 + Math.random() * 0.8, // 3D depth plane
+    vx: (Math.random() - 0.5) * 0.00018,
+    vy: -0.00012 - Math.random() * 0.00022,
+    phase: Math.random() * Math.PI * 2,
+  }));
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.max(1, Math.floor(width * dpr));
+    canvas.height = Math.max(1, Math.floor(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function renderParticles(time) {
+    if (!document.hidden && width > 0 && height > 0) {
+      ctx.clearRect(0, 0, width, height);
+      for (const m of motes) {
+        m.x += m.vx * (0.6 + m.z);
+        m.y += m.vy * (0.6 + m.z);
+        if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+        if (m.x < -0.05) m.x = 1.05;
+        if (m.x > 1.05) m.x = -0.05;
+
+        const px = m.x * width;
+        const py = m.y * height;
+        const radius = (1.1 + m.z * 2.4);
+        const pulse = 0.55 + 0.45 * Math.sin(time * 0.0014 + m.phase);
+        const alpha = (0.09 + m.z * 0.16) * pulse;
+
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, radius * 3.2);
+        grad.addColorStop(0, `rgba(242, 209, 143, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(242, 209, 143, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, py, radius * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(renderParticles);
+  }
+  requestAnimationFrame(renderParticles);
+}
+
+/* Interactive 3D Architectural Floor Plan */
+function initBlueprint3D() {
+  const stage = document.getElementById('blueprint3DStage');
+  const svg = document.getElementById('floorSvg3D');
+  const hint = document.getElementById('blueprintHoverHint');
+  if (!stage || !svg) return;
+
+  if (!prefersReducedMotion) {
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = stage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      svg.style.setProperty('--bprx', `${(9 - py * 12).toFixed(2)}deg`);
+      svg.style.setProperty('--bpry', `${(px * 14).toFixed(2)}deg`);
+    });
+    stage.addEventListener('pointerleave', () => {
+      svg.style.setProperty('--bprx', '11deg');
+      svg.style.setProperty('--bpry', '-5deg');
+    });
+  }
+
+  const wings = svg.querySelectorAll('.svg-wing');
+  wings.forEach((wing) => {
+    const zoneId = wing.dataset.zoneId;
+    const inspect = () => {
+      wings.forEach((w) => w.classList.remove('active'));
+      wing.classList.add('active');
+      const zone = state.zones.find((z) => z.id === zoneId);
+      const availZone = state.availability?.zones?.find((z) => z.id === zoneId);
+      if (hint && zone) {
+        const seats = availZone ? `${availZone.availableSeats} of ${availZone.totalSeats} seats open (${state.selectedSlot})` : zone.privacyLevel;
+        hint.textContent = `${zone.name} · ${seats} — Click to reserve a table.`;
+      }
+    };
+    const open = () => openWorkspacePanel('prebooking');
+    wing.addEventListener('mouseenter', inspect);
+    wing.addEventListener('focus', inspect);
+    wing.addEventListener('click', open);
+    wing.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
   });
 }
 
@@ -802,6 +1008,9 @@ function updateLiveClock() {
 
 async function init() {
   bindEvents();
+  observeRevealTargets();
+  initHeroAmbientDepth();
+  initBlueprint3D();
   updateLiveClock();
   setInterval(updateLiveClock, 1000);
   try {
