@@ -3,10 +3,10 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONFIG } from './config.mjs';
-import { dataStore } from './dataStore.mjs';
-import { handleApiRoute } from './routes.mjs';
-const PUBLIC_DIR = path.dirname(fileURLToPath(import.meta.url));
+import { CONFIG, PUBLIC_DIR } from './src/config.mjs';
+import { dataStore } from './src/dataStore.mjs';
+import { handleApiRoute } from './src/routes.mjs';
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -126,7 +126,18 @@ async function handleRequest(req, res) {
     // Ensure health probes (GET or HEAD) succeed immediately for cloud load balancers
     if ((req.method === 'GET' || req.method === 'HEAD') && urlObj.pathname === '/api/health') {
       await ensureInitialized();
-      const payload = JSON.stringify({ status: 'ok', service: 'peaceful-place', encryption: 'aes-256-gcm' });
+      const mailerReady = Boolean(
+        CONFIG.notifications.notifyEmail &&
+          (CONFIG.notifications.resendApiKey ||
+            (CONFIG.notifications.smtpHost && CONFIG.notifications.smtpUser && CONFIG.notifications.smtpPass) ||
+            CONFIG.notifications.webhookUrl)
+      );
+      const payload = JSON.stringify({
+        status: 'ok',
+        service: 'peaceful-place',
+        encryption: 'aes-256-gcm',
+        mailerReady,
+      });
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
@@ -187,9 +198,10 @@ if (isMainEntrypoint()) {
       console.error('Server startup error:', err);
       process.exit(1);
     });
-    server.listen(process.env.PORT || 3000, '0.0.0.0', () => {
+    server.listen(CONFIG.port, CONFIG.host, () => {
       console.log(`Peaceful Place listening at http://${CONFIG.host}:${CONFIG.port}`);
       console.log(`Cloud Vault Provider: ${CONFIG.cloud.provider} (AES-256-GCM encrypted)`);
+      console.log(`Booking Email Alerts: ${CONFIG.notifications.notifyEmail ? 'configured' : 'not configured'}`);
     });
 
     const shutdown = () => {
