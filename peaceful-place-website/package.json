@@ -1,0 +1,14 @@
+{
+  "name": "aangan-atelier-restaurant",
+  "version": "1.0.0",
+  "description": "Aangan & Atelier — Traditional-Modernised Restaurant with Privacy-First Prebooking, Guest Concierge, and AES-256-GCM Encrypted Cloud Storage",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
